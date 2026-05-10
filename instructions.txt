@@ -1,0 +1,11 @@
+python Phase1_Lexical/lexer.py TestCases/test_main.txt
+python Phase2_Syntax/parser.py TestCases/test_main.txt
+python Phase3_Semantic/semantic.py TestCases/test_main.txt
+python Phase4_ICG/icg.py TestCases/test_main.txt
+python Phase5_Optimization/optimizer.py TestCases/test_main.txt
+python Phase6_CodeGeneration/codegen.py TestCases/test_main.txt
+
+Failures:
+python Phase1_Lexical/lexer.py TestCases/fail_lexical.txt
+python Phase2_Syntax/parser.py TestCases/fail_syntax.txt
+python Phase3_Semantic/semantic.py TestCases/fail_semantic.txt

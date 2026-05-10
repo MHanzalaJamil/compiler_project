@@ -1,0 +1,159 @@
+==========================================================
+        NovaLang Compiler - Project Documentation
+==========================================================
+
+1. PROJECT OVERVIEW
+-------------------
+NovaLang is a custom-designed programming language with a
+full compiler pipeline implemented in Python. The compiler
+processes source code through six independent phases:
+Lexical Analysis, Syntax Analysis, Semantic Analysis,
+Intermediate Code Generation, Optimization, and Target
+Code Generation.
+
+Language features:
+  - Typed variable declarations (int, float, string, bool)
+  - Constants (const)
+  - Arithmetic expressions
+  - Relational conditions
+  - if/else statements
+  - loop statements (while-style)
+  - Built-in functions: put, len, toInt, toFloat, input
+  - break and continue control flow
+
+
+2. GRAMMAR
+----------
+See Documentation/Grammar.txt for the full LL(1) grammar.
+
+Key rules:
+  declaration   -> let : TYPE IDENTIFIER = expression
+  if_statement  -> if condition { statements } [else { statements }]
+  loop_statement-> loop condition { statements }
+  condition     -> expression REL_OP expression
+  expression    -> term ((+|-) term)*
+  term          -> factor ((*|/) factor)*
+  factor        -> IDENTIFIER | INTEGER | FLOAT | STRING | BOOLEAN
+                 | ( expression ) | FUNCTION ( [expression] )
+
+
+3. PHASE DESCRIPTIONS
+---------------------
+
+PHASE 1 - LEXICAL ANALYSIS (lexer.py)
+  Input : Source code file (.txt)
+  Output: Token stream printed to console + lex_output.txt
+  Method: Regex-based tokenizer using re.finditer with a
+          master pattern. Classifies tokens into KEYWORD,
+          TYPE, FUNCTION, BOOLEAN, IDENTIFIER, INTEGER,
+          FLOAT, STRING, REL_OP, ARITH_OP, ASSIGN, etc.
+  Errors: Reports invalid characters with line numbers.
+
+PHASE 2 - SYNTAX ANALYSIS (parser.py)
+  Input : Source code file (.txt)
+  Method: Recursive Descent Parser (RDP) — one function
+          per grammar rule. Calls lexer internally.
+  Output: Derivation rules printed to console.
+  Errors: Reports unexpected tokens with line numbers.
+
+PHASE 3 - SEMANTIC ANALYSIS (semantic.py)
+  Input : Source code file (.txt)
+  Method: Tree-walk over token stream; tracks a scoped
+          symbol table. Checks:
+            - Undeclared variable use
+            - Duplicate declarations
+            - Type mismatches in assignments
+            - Const reassignment
+            - Scope correctness (if/loop blocks)
+  Output: Symbol table + error/success report.
+  Symbol Table fields: name, type, line, const flag, scope
+
+PHASE 4 - INTERMEDIATE CODE GENERATION (icg.py)
+  Input : Source code file (.txt)
+  Method: Generates Three Address Code (TAC) as a list of
+          quadruples: (op, arg1, arg2, result).
+          Uses temporary variables (t1, t2, ...) and
+          labels (L1, L2, ...) for control flow.
+  Output: Instruction table + readable TAC form.
+
+PHASE 5 - OPTIMIZATION (optimizer.py)
+  Input : Source code file (.txt)
+  Techniques implemented:
+    1. Constant Folding         — evaluates constant expressions
+                                  at compile time (e.g., 3+4 -> 7)
+    2. Copy Propagation         — replaces variable copies with
+                                  their source values
+    3. Common Subexpression     — reuses already-computed temps
+       Elimination                instead of recomputing
+    4. Dead Code Elimination    — removes assignments whose
+                                  results are never used
+  Output: Optimization report + optimized TAC.
+
+PHASE 6 - TARGET CODE GENERATION (codegen.py)
+  Input : Source code file (.txt)
+  Method: Translates optimized TAC to x86-style assembly.
+          Generates SECTION .data for variable declarations
+          and SECTION .text for executable instructions.
+          Uses MOV, ADD, SUB, IMUL, IDIV, CMP, Jxx, CALL,
+          PUSH, INT instructions.
+  Output: Assembly printed to console + output.asm file.
+
+
+4. TEST CASES
+-------------
+TestCases/test_main.txt     Full language feature test
+TestCases/test_arithmetic.txt  Arithmetic and constants
+TestCases/test_loop.txt     Loop with accumulator
+TestCases/test_errors.txt   Semantic error detection
+
+
+5. SAMPLE OUTPUTS
+-----------------
+
+--- Lexer (test_main.txt) ---
+Line 1   -> KEYWORD      : const
+Line 1   -> IDENTIFIER   : PI
+Line 1   -> ASSIGN       : =
+Line 1   -> FLOAT        : 3.14
+...
+Total Tokens: 102
+
+--- Semantic Errors (test_errors.txt) ---
+Semantic Error at line 2: Variable "a" already declared in this scope.
+Semantic Error at line 4: Variable "b" used before declaration.
+Semantic Error at line 7: Cannot reassign constant "MAX".
+
+--- Optimizer (test_main.txt) ---
+Instructions before optimization: 50
+[1] Constant Folding       : 0 optimization(s) applied
+[2] Copy Propagation       : 12 optimization(s) applied
+[3] Common Subexpression   : 0 optimization(s) applied
+[4] Dead Code Elimination  : 9 optimization(s) applied
+Total optimizations applied: 21
+
+--- Target Code Snippet ---
+SECTION .data
+    radius DD 0
+    area REAL4 0.0
+SECTION .text
+_start:
+    MOV EAX, #3.14
+    IMUL EAX, #5
+    MOV [t1], EAX
+    ...
+    INT 0x80
+
+
+6. HOW TO RUN
+-------------
+Run each phase independently with the source file:
+
+    python Phase1_Lexical/lexer.py   TestCases/test_main.txt
+    python Phase2_Syntax/parser.py   TestCases/test_main.txt
+    python Phase3_Semantic/semantic.py TestCases/test_main.txt
+    python Phase4_ICG/icg.py         TestCases/test_main.txt
+    python Phase5_Optimization/optimizer.py TestCases/test_main.txt
+    python Phase6_CodeGeneration/codegen.py TestCases/test_main.txt
+
+Requirements: Python 3.6+, no external libraries needed.
+==========================================================

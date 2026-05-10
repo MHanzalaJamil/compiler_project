@@ -1,0 +1,36 @@
+const PI = 3.14
+
+let:int radius = 5
+let:float area = 0.0
+let:string name = "Nova"
+let:bool valid = true
+
+area = PI * radius * radius
+
+put("Circle Area:")
+put(area)
+
+if area > 50 {
+    put("Large Circle")
+}
+
+loop radius < 8 {
+
+    radius = radius + 1
+
+    if radius == 7 {
+        put("Radius reached 7")
+    }
+
+    continue
+}
+
+let:string text = "Compiler"
+
+put(len(text))
+
+let:int number = toInt("25")
+
+put(number)
+
+break

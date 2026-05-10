@@ -1,0 +1,9 @@
+let:int i = 0
+let:int sum = 0
+
+loop i < 5 {
+    i = i + 1
+    sum = sum + i
+}
+
+put(sum)

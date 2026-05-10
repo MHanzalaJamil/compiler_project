@@ -1,0 +1,5 @@
+let:int x = 5
+let:int y = @10
+let:float z = 3.14#5
+let:string name = "Nova"
+let:bool flag = true$

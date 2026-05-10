@@ -1,0 +1,12 @@
+let:int count = 10
+let:int count = 20
+
+let:string name = "Nova"
+let:int wrong = name
+
+put(total)
+
+const LIMIT = 100
+LIMIT = 200
+
+let:bool flag = 99

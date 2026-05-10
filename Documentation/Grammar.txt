@@ -1,0 +1,67 @@
+===== NovaLang Grammar (LL(1) / RDP Compatible) =====
+
+program         -> statements
+
+statements      -> statement statements
+statements      -> epsilon
+
+statement       -> declaration
+statement       -> const_declaration
+statement       -> assignment
+statement       -> if_statement
+statement       -> loop_statement
+statement       -> put_statement
+statement       -> break
+statement       -> continue
+
+declaration     -> let : TYPE IDENTIFIER = expression
+const_declaration -> const IDENTIFIER = expression
+
+assignment      -> IDENTIFIER = expression
+
+put_statement   -> put ( expression )
+
+if_statement    -> if condition { statements }
+if_statement    -> if condition { statements } else { statements }
+
+loop_statement  -> loop condition { statements }
+
+condition       -> expression REL_OP expression
+
+expression      -> term expression_prime
+expression_prime -> + term expression_prime
+expression_prime -> - term expression_prime
+expression_prime -> epsilon
+
+term            -> factor term_prime
+term_prime      -> * factor term_prime
+term_prime      -> / factor term_prime
+term_prime      -> epsilon
+
+factor          -> IDENTIFIER
+factor          -> INTEGER
+factor          -> FLOAT
+factor          -> STRING
+factor          -> BOOLEAN
+factor          -> ( expression )
+factor          -> FUNCTION ( expression )
+factor          -> FUNCTION ( )
+
+===== Token Types =====
+KEYWORD    : let, if, else, loop, const, break, continue
+TYPE       : int, float, string, bool
+FUNCTION   : put, input, len, toInt, toFloat
+BOOLEAN    : true, false
+IDENTIFIER : [A-Za-z_][A-Za-z0-9_]*
+INTEGER    : [0-9]+
+FLOAT      : [0-9]+\.[0-9]+
+STRING     : ".*?"
+REL_OP     : == != < > <= >=
+ARITH_OP   : + - * /
+ASSIGN     : =
+LPAREN     : (
+RPAREN     : )
+LBRACE     : {
+RBRACE     : }
+COLON      : :
+COMMA      : ,

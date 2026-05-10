@@ -1,0 +1,10 @@
+let:int x = 5
+
+if x > 3 {
+    put("hello")
+
+let:int y = 10 +
+let:float z = * 3.14
+loop {
+    put("bad")
+}

@@ -1,0 +1,14 @@
+let:int x = 10
+let:int y = 20
+let:int z = x + y
+
+let:float pi = 3.14
+let:float r = 7.0
+let:float area = pi * r * r
+
+put(z)
+put(area)
+
+if z > 25 {
+    put("z is large")
+}

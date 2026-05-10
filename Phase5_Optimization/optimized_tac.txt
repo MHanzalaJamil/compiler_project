@@ -1,0 +1,41 @@
+    decl PI : const
+    decl radius : int
+    decl area : float
+    decl name : string
+    decl valid : bool
+    t1 = 3.14 * 5
+    t2 = t1 * 5
+    param "Circle Area:"
+    print "Circle Area:"
+    param t2
+    print t2
+    t3 = t2 > 50
+    if_false t3 goto L1
+    param "Large Circle"
+    print "Large Circle"
+    goto L2
+L1:
+L2:
+L3:
+    t4 = 5 < 8
+    if_false t4 goto L4
+    t5 = 5 + 1
+    t6 = t5 == 7
+    if_false t6 goto L5
+    param "Radius reached 7"
+    print "Radius reached 7"
+    goto L6
+L5:
+L6:
+    goto CONTINUE_TARGET
+    goto L3
+L4:
+    decl text : string
+    t7 = call len("Compiler")
+    param t7
+    print t7
+    t8 = call toInt("25")
+    decl number : int
+    param t8
+    print t8
+    goto BREAK_TARGET

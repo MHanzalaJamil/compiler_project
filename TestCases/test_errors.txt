@@ -1,0 +1,7 @@
+let:int a = 10
+let:int a = 20
+
+put(b)
+
+const MAX = 100
+MAX = 200
