@@ -1,7 +1,3 @@
-==========================================================
-        NovaLang Compiler - Project Documentation
-==========================================================
-
 1. PROJECT OVERVIEW
 -------------------
 NovaLang is a custom-designed programming language with a
